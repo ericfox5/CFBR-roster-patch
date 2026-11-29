@@ -1,0 +1,6 @@
+node_modules/
+dist/
+generated/
+# the roster save and the RPCS3 patch file are inputs of the build, not source (see README)
+private/
+*.bak-*
