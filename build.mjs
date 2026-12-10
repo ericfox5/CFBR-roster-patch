@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { build } from 'esbuild';
 import { writeChecksum } from './checksum.mjs';
+import { assertNoLocalPaths } from './no-local-paths.mjs';
 
 export const PHOENIX_PATCHES = [
   'FCS mod: preseason All-Conference crash fix',
@@ -79,5 +80,6 @@ run(process.execPath, ['--experimental-sea-config', seaCfg]);
 const exe = path.join(dist, 'PHOENIX26-90.exe');
 fs.copyFileSync(process.execPath, exe);
 run(process.execPath, [path.join(root, 'node_modules', 'postject', 'dist', 'cli.js'), exe, 'NODE_SEA_BLOB', blob, '--sentinel-fuse', 'NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2']);
+assertNoLocalPaths([exe]); // no folder or user names of this PC in the exe (no-local-paths.mjs)
 const sum = writeChecksum(exe);
 console.log(`exe: ${exe} (${(fs.statSync(exe).size / 1048576).toFixed(0)} MB); sha256 ${sum.sha256}`);
