@@ -1,6 +1,6 @@
 // Builds dist/PHOENIX26-90.exe (Node SEA): the PHOENIX26 90-man roster save plus the game patches it needs, for an
 // RPCS3 install of NCAA Football 14 with College Football Revamped.
-//   npm run build -- [--roster <save folder>] [--patches <rpcs3-patches.yml>] [--version 1.0.0] [--no-exe]
+//   npm run build -- [--roster <save folder>] [--patches <rpcs3-patches.yml>] [--version 1.0.1] [--no-exe]
 // Inputs, not in git (see README): private/roster/BLUS31159-ROSTER-PHX26-90 (made by roster-build/) and
 // private/rpcs3-patches.yml (the FCS mod companion's RPCS3 patch file). Patch names are kept as they are there, so an
 // install that also has the FCS mod companion's patches gets no second copy of any entry.
@@ -53,7 +53,7 @@ const rosterDir = opt('roster') ?? path.join(root, 'private', 'roster', 'BLUS311
 const files = {};
 for (const f of ['USR-DATA', 'PARAM.SFO', 'ICON0.PNG', 'HED-DATA']) { const p = path.join(rosterDir, f); if (!fs.existsSync(p)) throw new Error(`${p} missing`); files[f] = fs.readFileSync(p).toString('base64'); }
 if (Buffer.from(files['USR-DATA'], 'base64').length !== 0x1c0000) throw new Error('USR-DATA is not a 90-man save (0x1c0000 bytes)');
-const version = opt('version') ?? '1.0.0';
+const version = opt('version') ?? '1.0.1';
 const payload = { version, builtAt: new Date().toISOString().slice(0, 16).replace('T', ' '), ppuHash, patches, roster: { dir: path.basename(rosterDir), files, note: '' } };
 fs.mkdirSync(path.join(here, 'generated'), { recursive: true });
 fs.writeFileSync(path.join(here, 'generated', 'payload.json'), JSON.stringify(payload));

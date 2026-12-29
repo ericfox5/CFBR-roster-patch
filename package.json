@@ -1,6 +1,6 @@
 {
   "name": "cfbr-roster-patch",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "PHOENIX26 90-man FBS roster + game patches installer for NCAA Football 14 College Football Revamped on RPCS3 (fan project, not affiliated with EA)",
   "type": "module",

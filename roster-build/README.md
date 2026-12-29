@@ -38,3 +38,21 @@ No Apify run was needed: plain fetches read all 126 sites. The actor got a WMT (
   light vs dark the other way round, and 906 players carry face 1 (a default). Existing faces were left alone.
 - Navy (35%) and Utah State (46%) match fewest PHOENIX26 players.
 - CFBR V21's EBOOT.BIN and PARAM.SFO are byte-identical to the stock 1.02 update: every patch applies on CFBR.
+
+## 1.0.1: duplicate players (`dedup/`)
+A duplicate scan of the 1.0.0 roster found 52 players listed twice on 41 teams: 49 PHOENIX26 players the build did not
+match to their 2026 roster entry (nicknames, spellings and surname parts, e.g. Joker / Jahiem Johnson, Nick Grande /
+Nick Del Grande) and so added a second time, and three extra copies of Air Force's Emmanuel Andrews already in PHOENIX26.
+The PHOENIX26 row stays exactly as it was. The other copy's spot becomes a new player at the same position and class,
+with the same overall (six are 1-4 points off: the nearest PHOENIX26 overall at that position): ratings and build from a
+PHOENIX26 player at that position on another team, as for the other new players; size, face and hometown from his new
+team-mates; a name made from two different 2026 roster names. Nothing else in the save changes, so the depth charts,
+team sizes and position counts are as in 1.0.0.
+
+| file | does |
+|---|---|
+| `duplicates.tsv` | the 52 cases: the row kept, the row replaced, why the two are one player, the 2026 roster page |
+| `export.mts` | 1.0.0 save -> `play.tsv`, `team.tsv` |
+| `gen_plan.py` | the new players -> `plan.json`, `changes.tsv` (needs the pipeline's `fbs2026` and `2026` folders, `ROSTERS_DIR`) |
+| `pass.mts` | writes `plan.json` into the save; stops if any cell outside those 52 rows would change |
+| `changes.tsv` | every replaced player: before, after, and where each value came from |
